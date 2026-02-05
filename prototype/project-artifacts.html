@@ -3,27 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>产物管理 - admin-web - Fast Deploy</title>
+  <title>产物管理 - Fast Deploy</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="app-container">
-    <!-- 侧边栏 -->
     <aside class="sidebar">
       <div class="sidebar-logo">
-        <h1>🚀 Fast Deploy</h1>
+        <h1><span class="logo-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg></span><span class="logo-text">Fast Deploy</span></h1>
       </div>
       <nav class="sidebar-menu">
-        <a href="dashboard.html" class="menu-item"><span class="icon-dashboard"></span> 控制台</a>
+        <a href="dashboard.html" class="menu-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> 控制台</a>
         <div class="menu-group-title">工程管理</div>
-        <a href="projects.html" class="menu-item active"><span class="icon-folder"></span> 工程列表</a>
+        <a href="projects.html" class="menu-item active"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg> 工程列表</a>
         <div class="menu-group-title">环境管理</div>
-        <a href="environments.html" class="menu-item"><span class="icon-server"></span> 环境列表</a>
+        <a href="environments.html" class="menu-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/></svg> 环境列表</a>
         <div class="menu-group-title">部署中心</div>
-        <a href="deployments.html" class="menu-item"><span class="icon-deploy"></span> 部署历史</a>
+        <a href="deployments.html" class="menu-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg> 部署历史</a>
         <div class="menu-group-title">系统设置</div>
-        <a href="settings-ssh-keys.html" class="menu-item"><span class="icon-key"></span> SSH 密钥</a>
-        <a href="settings-audit-logs.html" class="menu-item"><span class="icon-log"></span> 审计日志</a>
+        <a href="settings-ssh-keys.html" class="menu-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg> SSH 密钥</a>
+        <a href="settings-audit-logs.html" class="menu-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/></svg> 审计日志</a>
       </nav>
     </aside>
 
@@ -31,9 +30,9 @@
       <header class="header">
         <div class="header-left">
           <div class="breadcrumb">
-            <a href="dashboard.html">控制台</a><span>/</span>
-            <a href="projects.html">工程列表</a><span>/</span>
-            <a href="project-detail.html">admin-web</a><span>/</span>
+            <a href="dashboard.html">控制台</a><span class="separator">/</span>
+            <a href="projects.html">工程列表</a><span class="separator">/</span>
+            <a href="project-detail.html">admin-web</a><span class="separator">/</span>
             <span class="current">产物管理</span>
           </div>
         </div>
@@ -45,28 +44,21 @@
       <div class="content">
         <div class="page-header">
           <div>
-            <h1 class="page-title">产物管理 - admin-web</h1>
-            <p class="page-description">管理已上传的构建产物，支持上传、部署、下载和删除</p>
+            <h1 class="page-title">产物管理</h1>
+            <p class="page-description">admin-web 的构建产物列表</p>
           </div>
           <button class="btn btn-primary" onclick="openUploadModal()">
-            <span class="icon-upload"></span> 上传产物
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            上传产物
           </button>
         </div>
 
-        <!-- Tab 导航 -->
+        <!-- Tabs -->
         <div class="tabs">
-          <a href="project-detail.html" class="tab-item" style="text-decoration: none; color: inherit;">概览</a>
-          <div class="tab-item active">产物管理</div>
-          <a href="project-bindings.html" class="tab-item" style="text-decoration: none; color: inherit;">环境绑定</a>
-          <div class="tab-item">部署历史</div>
-        </div>
-
-        <!-- 保留策略提示 -->
-        <div style="background: #ecf5ff; border: 1px solid #b3d8ff; border-radius: 6px; padding: 12px 16px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
-          <div>
-            📋 <strong>产物保留策略</strong>：系统保留最近 <strong>10</strong> 个产物版本，超出自动清理
-          </div>
-          <button class="btn btn-text btn-sm">修改策略</button>
+          <a href="project-detail.html" class="tab-item">概览</a>
+          <a href="project-artifacts.html" class="tab-item active">产物管理</a>
+          <a href="project-bindings.html" class="tab-item">环境绑定</a>
+          <a href="#" class="tab-item">部署历史</a>
         </div>
 
         <!-- 产物列表 -->
@@ -77,7 +69,7 @@
                 <tr>
                   <th>版本号</th>
                   <th>文件名</th>
-                  <th>文件大小</th>
+                  <th>大小</th>
                   <th>上传人</th>
                   <th>上传时间</th>
                   <th>状态</th>
@@ -86,61 +78,47 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>v2.1.0-hotfix</strong></td>
-                  <td>admin-web-v2.1.0-hotfix.zip</td>
+                  <td><span class="tag" style="background: var(--gradient-primary); color: white;">v2.1.0-hotfix</span></td>
+                  <td><code>admin-web-v2.1.0-hotfix.zip</code></td>
                   <td>2.3 MB</td>
                   <td>张三</td>
-                  <td>刚刚</td>
+                  <td style="color: var(--text-secondary);">2026-02-05 10:28</td>
                   <td><span class="status-tag status-success">已部署</span></td>
                   <td>
                     <div class="action-btns">
-                      <button class="btn btn-primary btn-sm" onclick="openDeployModal()">部署</button>
-                      <button class="btn btn-text btn-sm">下载</button>
+                      <button class="btn btn-ghost btn-sm" onclick="openDeployModal()">部署</button>
+                      <button class="btn btn-ghost btn-sm">下载</button>
+                      <button class="btn btn-ghost btn-sm" style="color: var(--error);">删除</button>
                     </div>
                   </td>
                 </tr>
                 <tr>
-                  <td><strong>v2.1.0</strong></td>
-                  <td>admin-web-v2.1.0.zip</td>
+                  <td><span class="tag">v2.1.0</span></td>
+                  <td><code>admin-web-v2.1.0.zip</code></td>
                   <td>2.2 MB</td>
-                  <td>李四</td>
-                  <td>昨天 15:30</td>
-                  <td><span class="status-tag status-default">可用</span></td>
-                  <td>
-                    <div class="action-btns">
-                      <button class="btn btn-primary btn-sm" onclick="openDeployModal()">部署</button>
-                      <button class="btn btn-text btn-sm">下载</button>
-                      <button class="btn btn-text btn-sm" style="color: var(--danger-color);">删除</button>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <td><strong>v2.0.9</strong></td>
-                  <td>admin-web-v2.0.9.zip</td>
-                  <td>2.1 MB</td>
                   <td>张三</td>
-                  <td>3 天前</td>
+                  <td style="color: var(--text-secondary);">2026-02-04 16:00</td>
                   <td><span class="status-tag status-default">可用</span></td>
                   <td>
                     <div class="action-btns">
-                      <button class="btn btn-primary btn-sm" onclick="openDeployModal()">部署</button>
-                      <button class="btn btn-text btn-sm">下载</button>
-                      <button class="btn btn-text btn-sm" style="color: var(--danger-color);">删除</button>
+                      <button class="btn btn-ghost btn-sm" onclick="openDeployModal()">部署</button>
+                      <button class="btn btn-ghost btn-sm">下载</button>
+                      <button class="btn btn-ghost btn-sm" style="color: var(--error);">删除</button>
                     </div>
                   </td>
                 </tr>
                 <tr>
-                  <td><strong>v2.0.8</strong></td>
-                  <td>admin-web-v2.0.8.tar.gz</td>
-                  <td>1.9 MB</td>
-                  <td>王五</td>
-                  <td>1 周前</td>
+                  <td><span class="tag">v2.0.9</span></td>
+                  <td><code>admin-web-v2.0.9.zip</code></td>
+                  <td>2.1 MB</td>
+                  <td>李四</td>
+                  <td style="color: var(--text-secondary);">2026-02-03 14:30</td>
                   <td><span class="status-tag status-default">可用</span></td>
                   <td>
                     <div class="action-btns">
-                      <button class="btn btn-primary btn-sm" onclick="openDeployModal()">部署</button>
-                      <button class="btn btn-text btn-sm">下载</button>
-                      <button class="btn btn-text btn-sm" style="color: var(--danger-color);">删除</button>
+                      <button class="btn btn-ghost btn-sm" onclick="openDeployModal()">部署</button>
+                      <button class="btn btn-ghost btn-sm">下载</button>
+                      <button class="btn btn-ghost btn-sm" style="color: var(--error);">删除</button>
                     </div>
                   </td>
                 </tr>
@@ -150,15 +128,16 @@
         </div>
 
         <div class="pagination">
-          <span style="color: var(--text-secondary); margin-right: 16px;">共 8 条</span>
+          <span class="pagination-info">共 8 条</span>
+          <div class="pagination-item">‹</div>
           <div class="pagination-item active">1</div>
-          <div class="pagination-item">2</div>
+          <div class="pagination-item">›</div>
         </div>
       </div>
     </main>
   </div>
 
-  <!-- 上传产物弹窗 -->
+  <!-- 上传弹窗 -->
   <div class="modal-overlay" id="uploadModal" style="display: none;">
     <div class="modal" style="max-width: 560px;">
       <div class="modal-header">
@@ -167,22 +146,23 @@
       </div>
       <div class="modal-body">
         <div class="form-group">
-          <label class="form-label">版本号</label>
-          <input type="text" class="form-input" placeholder="如：v2.1.1">
-          <div class="form-hint">可选，用于标识产物版本</div>
+          <label class="form-label">版本号 <span class="required">*</span></label>
+          <input type="text" class="form-input" placeholder="如：v2.2.0">
+          <div class="form-hint">推荐使用语义化版本号，如 v1.0.0</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">选择文件 <span class="required">*</span></label>
+          <div class="upload-area">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--primary-400); margin-bottom: 12px;">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <p style="color: var(--text-primary); font-weight: 500; margin-bottom: 4px;">点击或拖拽文件到此处</p>
+            <p style="color: var(--text-muted); font-size: 13px;">支持 .zip, .tar.gz 格式, 最大 100MB</p>
+          </div>
         </div>
         <div class="form-group">
           <label class="form-label">备注</label>
-          <textarea class="form-input" rows="2" placeholder="版本说明（最多 200 字符）"></textarea>
-        </div>
-        <div class="form-group">
-          <label class="form-label">上传文件 <span class="required">*</span></label>
-          <div class="upload-area" id="uploadArea">
-            <span class="icon-upload" style="font-size: 48px; display: block; margin-bottom: 12px;"></span>
-            <p>点击或拖拽文件到此处上传</p>
-            <p style="font-size: 12px; margin-top: 8px;">支持 .zip 或 .tar.gz 格式，最大 100MB</p>
-          </div>
-          <input type="file" id="fileInput" accept=".zip,.tar.gz" style="display: none;">
+          <textarea class="form-input" rows="2" placeholder="可选：描述本次构建的变更内容"></textarea>
         </div>
       </div>
       <div class="modal-footer">
@@ -196,7 +176,7 @@
   <div class="modal-overlay" id="deployModal" style="display: none;">
     <div class="modal">
       <div class="modal-header">
-        <h3 class="modal-title">部署确认</h3>
+        <h3 class="modal-title">部署产物</h3>
         <span class="modal-close" onclick="closeDeployModal()">×</span>
       </div>
       <div class="modal-body">
@@ -204,22 +184,15 @@
           <label class="form-label">选择目标环境 <span class="required">*</span></label>
           <select class="form-select">
             <option value="">请选择环境</option>
-            <option value="1">生产环境 (192.168.1.100)</option>
-            <option value="2">测试环境 (192.168.1.101)</option>
-            <option value="3">开发环境 (192.168.1.102)</option>
+            <option value="1">生产环境</option>
+            <option value="2">测试环境</option>
+            <option value="3">开发环境</option>
           </select>
-        </div>
-        <div style="background: #ecf5ff; border-radius: 6px; padding: 12px;">
-          <strong>产物信息</strong>
-          <div style="margin-top: 8px; font-size: 13px; color: var(--text-secondary);">
-            版本：v2.1.0-hotfix<br>
-            文件：admin-web-v2.1.0-hotfix.zip (2.3 MB)
-          </div>
         </div>
       </div>
       <div class="modal-footer">
         <button class="btn btn-default" onclick="closeDeployModal()">取消</button>
-        <button class="btn btn-primary" onclick="confirmDeploy()">确认部署</button>
+        <button class="btn btn-success" onclick="doDeploy()">确认部署</button>
       </div>
     </div>
   </div>
@@ -229,12 +202,8 @@
     function closeUploadModal() { document.getElementById('uploadModal').style.display = 'none'; }
     function openDeployModal() { document.getElementById('deployModal').style.display = 'flex'; }
     function closeDeployModal() { document.getElementById('deployModal').style.display = 'none'; }
-    function uploadFile() { alert('产物上传成功！'); closeUploadModal(); location.reload(); }
-    function confirmDeploy() { alert('部署任务已提交！'); closeDeployModal(); window.location.href = 'deployment-detail.html'; }
-    
-    document.getElementById('uploadArea').onclick = function() {
-      document.getElementById('fileInput').click();
-    };
+    function uploadFile() { alert('上传成功！'); closeUploadModal(); location.reload(); }
+    function doDeploy() { alert('部署任务已创建！'); closeDeployModal(); location.href = 'deployment-detail.html'; }
   </script>
 </body>
 </html>
