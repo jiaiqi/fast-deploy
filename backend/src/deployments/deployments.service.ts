@@ -2,8 +2,8 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Deployment, DeploymentStatus, TriggerType } from './entities/deployment.entity';
-import { InjectQueue } from '@nestjs/bullmq';
-import { Queue } from 'bullmq';
+// import { InjectQueue } from '@nestjs/bullmq';
+// import { Queue } from 'bullmq';
 import { BindingsService } from '../bindings/bindings.service';
 
 @Injectable()
@@ -11,13 +11,13 @@ export class DeploymentsService {
   constructor(
     @InjectRepository(Deployment)
     private deploymentRepo: Repository<Deployment>,
-    @InjectQueue('deployments') private deployQueue: Queue,
+    // @InjectQueue('deployments') private deployQueue: Queue,
     private bindingsService: BindingsService,
   ) {}
 
   async createManual(projectId: string, envId: string, artifactId: string, userId: string, description?: string): Promise<Deployment> {
     // Check binding exists
-    const binding = await this.bindingsService.findOne(projectId, envId);
+    // const binding = await this.bindingsService.findOne(projectId, envId);
     
     // Create deployment record
     const deployment = this.deploymentRepo.create({
@@ -32,14 +32,14 @@ export class DeploymentsService {
     const saved = await this.deploymentRepo.save(deployment);
 
     // Add to queue
-    await this.deployQueue.add('deploy', {
-      deploymentId: saved.id,
-      projectId,
-      envId,
-      artifactId,
-      deployPath: binding.deployPath, // Important: pass config to job
-      type: 'manual',
-    });
+    // await this.deployQueue.add('deploy', {
+    //   deploymentId: saved.id,
+    //   projectId,
+    //   envId,
+    //   artifactId,
+    //   deployPath: binding.deployPath, // Important: pass config to job
+    //   type: 'manual',
+    // });
 
     return saved;
   }
