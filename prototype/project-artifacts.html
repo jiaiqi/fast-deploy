@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>产物管理 - admin-web - Fast Deploy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- 侧边栏 -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <h1>🚀 Fast Deploy</h1>
+      </div>
+      <nav class="sidebar-menu">
+        <a href="dashboard.html" class="menu-item"><span class="icon-dashboard"></span> 控制台</a>
+        <div class="menu-group-title">工程管理</div>
+        <a href="projects.html" class="menu-item active"><span class="icon-folder"></span> 工程列表</a>
+        <div class="menu-group-title">环境管理</div>
+        <a href="environments.html" class="menu-item"><span class="icon-server"></span> 环境列表</a>
+        <div class="menu-group-title">部署中心</div>
+        <a href="deployments.html" class="menu-item"><span class="icon-deploy"></span> 部署历史</a>
+        <div class="menu-group-title">系统设置</div>
+        <a href="settings-ssh-keys.html" class="menu-item"><span class="icon-key"></span> SSH 密钥</a>
+        <a href="settings-audit-logs.html" class="menu-item"><span class="icon-log"></span> 审计日志</a>
+      </nav>
+    </aside>
+
+    <main class="main-container">
+      <header class="header">
+        <div class="header-left">
+          <div class="breadcrumb">
+            <a href="dashboard.html">控制台</a><span>/</span>
+            <a href="projects.html">工程列表</a><span>/</span>
+            <a href="project-detail.html">admin-web</a><span>/</span>
+            <span class="current">产物管理</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="user-info"><div class="user-avatar">张</div><span>张三</span></div>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">产物管理 - admin-web</h1>
+            <p class="page-description">管理已上传的构建产物，支持上传、部署、下载和删除</p>
+          </div>
+          <button class="btn btn-primary" onclick="openUploadModal()">
+            <span class="icon-upload"></span> 上传产物
+          </button>
+        </div>
+
+        <!-- Tab 导航 -->
+        <div class="tabs">
+          <a href="project-detail.html" class="tab-item" style="text-decoration: none; color: inherit;">概览</a>
+          <div class="tab-item active">产物管理</div>
+          <a href="project-bindings.html" class="tab-item" style="text-decoration: none; color: inherit;">环境绑定</a>
+          <div class="tab-item">部署历史</div>
+        </div>
+
+        <!-- 保留策略提示 -->
+        <div style="background: #ecf5ff; border: 1px solid #b3d8ff; border-radius: 6px; padding: 12px 16px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            📋 <strong>产物保留策略</strong>：系统保留最近 <strong>10</strong> 个产物版本，超出自动清理
+          </div>
+          <button class="btn btn-text btn-sm">修改策略</button>
+        </div>
+
+        <!-- 产物列表 -->
+        <div class="card">
+          <div class="card-body" style="padding: 0;">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>版本号</th>
+                  <th>文件名</th>
+                  <th>文件大小</th>
+                  <th>上传人</th>
+                  <th>上传时间</th>
+                  <th>状态</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>v2.1.0-hotfix</strong></td>
+                  <td>admin-web-v2.1.0-hotfix.zip</td>
+                  <td>2.3 MB</td>
+                  <td>张三</td>
+                  <td>刚刚</td>
+                  <td><span class="status-tag status-success">已部署</span></td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="btn btn-primary btn-sm" onclick="openDeployModal()">部署</button>
+                      <button class="btn btn-text btn-sm">下载</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>v2.1.0</strong></td>
+                  <td>admin-web-v2.1.0.zip</td>
+                  <td>2.2 MB</td>
+                  <td>李四</td>
+                  <td>昨天 15:30</td>
+                  <td><span class="status-tag status-default">可用</span></td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="btn btn-primary btn-sm" onclick="openDeployModal()">部署</button>
+                      <button class="btn btn-text btn-sm">下载</button>
+                      <button class="btn btn-text btn-sm" style="color: var(--danger-color);">删除</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>v2.0.9</strong></td>
+                  <td>admin-web-v2.0.9.zip</td>
+                  <td>2.1 MB</td>
+                  <td>张三</td>
+                  <td>3 天前</td>
+                  <td><span class="status-tag status-default">可用</span></td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="btn btn-primary btn-sm" onclick="openDeployModal()">部署</button>
+                      <button class="btn btn-text btn-sm">下载</button>
+                      <button class="btn btn-text btn-sm" style="color: var(--danger-color);">删除</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>v2.0.8</strong></td>
+                  <td>admin-web-v2.0.8.tar.gz</td>
+                  <td>1.9 MB</td>
+                  <td>王五</td>
+                  <td>1 周前</td>
+                  <td><span class="status-tag status-default">可用</span></td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="btn btn-primary btn-sm" onclick="openDeployModal()">部署</button>
+                      <button class="btn btn-text btn-sm">下载</button>
+                      <button class="btn btn-text btn-sm" style="color: var(--danger-color);">删除</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="pagination">
+          <span style="color: var(--text-secondary); margin-right: 16px;">共 8 条</span>
+          <div class="pagination-item active">1</div>
+          <div class="pagination-item">2</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 上传产物弹窗 -->
+  <div class="modal-overlay" id="uploadModal" style="display: none;">
+    <div class="modal" style="max-width: 560px;">
+      <div class="modal-header">
+        <h3 class="modal-title">上传构建产物</h3>
+        <span class="modal-close" onclick="closeUploadModal()">×</span>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">版本号</label>
+          <input type="text" class="form-input" placeholder="如：v2.1.1">
+          <div class="form-hint">可选，用于标识产物版本</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">备注</label>
+          <textarea class="form-input" rows="2" placeholder="版本说明（最多 200 字符）"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">上传文件 <span class="required">*</span></label>
+          <div class="upload-area" id="uploadArea">
+            <span class="icon-upload" style="font-size: 48px; display: block; margin-bottom: 12px;"></span>
+            <p>点击或拖拽文件到此处上传</p>
+            <p style="font-size: 12px; margin-top: 8px;">支持 .zip 或 .tar.gz 格式，最大 100MB</p>
+          </div>
+          <input type="file" id="fileInput" accept=".zip,.tar.gz" style="display: none;">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-default" onclick="closeUploadModal()">取消</button>
+        <button class="btn btn-primary" onclick="uploadFile()">上传</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 部署弹窗 -->
+  <div class="modal-overlay" id="deployModal" style="display: none;">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">部署确认</h3>
+        <span class="modal-close" onclick="closeDeployModal()">×</span>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">选择目标环境 <span class="required">*</span></label>
+          <select class="form-select">
+            <option value="">请选择环境</option>
+            <option value="1">生产环境 (192.168.1.100)</option>
+            <option value="2">测试环境 (192.168.1.101)</option>
+            <option value="3">开发环境 (192.168.1.102)</option>
+          </select>
+        </div>
+        <div style="background: #ecf5ff; border-radius: 6px; padding: 12px;">
+          <strong>产物信息</strong>
+          <div style="margin-top: 8px; font-size: 13px; color: var(--text-secondary);">
+            版本：v2.1.0-hotfix<br>
+            文件：admin-web-v2.1.0-hotfix.zip (2.3 MB)
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-default" onclick="closeDeployModal()">取消</button>
+        <button class="btn btn-primary" onclick="confirmDeploy()">确认部署</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openUploadModal() { document.getElementById('uploadModal').style.display = 'flex'; }
+    function closeUploadModal() { document.getElementById('uploadModal').style.display = 'none'; }
+    function openDeployModal() { document.getElementById('deployModal').style.display = 'flex'; }
+    function closeDeployModal() { document.getElementById('deployModal').style.display = 'none'; }
+    function uploadFile() { alert('产物上传成功！'); closeUploadModal(); location.reload(); }
+    function confirmDeploy() { alert('部署任务已提交！'); closeDeployModal(); window.location.href = 'deployment-detail.html'; }
+    
+    document.getElementById('uploadArea').onclick = function() {
+      document.getElementById('fileInput').click();
+    };
+  </script>
+</body>
+</html>

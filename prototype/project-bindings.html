@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>环境绑定 - admin-web - Fast Deploy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="sidebar-logo"><h1>🚀 Fast Deploy</h1></div>
+      <nav class="sidebar-menu">
+        <a href="dashboard.html" class="menu-item"><span class="icon-dashboard"></span> 控制台</a>
+        <div class="menu-group-title">工程管理</div>
+        <a href="projects.html" class="menu-item active"><span class="icon-folder"></span> 工程列表</a>
+        <div class="menu-group-title">环境管理</div>
+        <a href="environments.html" class="menu-item"><span class="icon-server"></span> 环境列表</a>
+        <div class="menu-group-title">部署中心</div>
+        <a href="deployments.html" class="menu-item"><span class="icon-deploy"></span> 部署历史</a>
+        <div class="menu-group-title">系统设置</div>
+        <a href="settings-ssh-keys.html" class="menu-item"><span class="icon-key"></span> SSH 密钥</a>
+        <a href="settings-audit-logs.html" class="menu-item"><span class="icon-log"></span> 审计日志</a>
+      </nav>
+    </aside>
+
+    <main class="main-container">
+      <header class="header">
+        <div class="header-left">
+          <div class="breadcrumb">
+            <a href="dashboard.html">控制台</a><span>/</span>
+            <a href="projects.html">工程列表</a><span>/</span>
+            <a href="project-detail.html">admin-web</a><span>/</span>
+            <span class="current">环境绑定</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="user-info"><div class="user-avatar">张</div><span>张三</span></div>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">环境绑定 - admin-web</h1>
+            <p class="page-description">配置工程与部署环境的关联，设置每个环境的部署目录</p>
+          </div>
+          <button class="btn btn-primary" onclick="openBindModal()">
+            <span class="icon-plus"></span> 添加绑定
+          </button>
+        </div>
+
+        <!-- Tab 导航 -->
+        <div class="tabs">
+          <a href="project-detail.html" class="tab-item" style="text-decoration: none; color: inherit;">概览</a>
+          <a href="project-artifacts.html" class="tab-item" style="text-decoration: none; color: inherit;">产物管理</a>
+          <div class="tab-item active">环境绑定</div>
+          <div class="tab-item">部署历史</div>
+        </div>
+
+        <!-- 绑定列表 -->
+        <div class="card">
+          <div class="card-body" style="padding: 16px;">
+            <!-- 绑定项 1 -->
+            <div class="server-card" style="border-left: 4px solid var(--success-color);">
+              <div class="server-header">
+                <div>
+                  <strong style="font-size: 16px;">🟢 生产环境</strong>
+                  <span class="status-tag status-success" style="margin-left: 12px;">已绑定</span>
+                </div>
+                <div class="action-btns">
+                  <button class="btn btn-text btn-sm" onclick="openEditModal()">编辑</button>
+                  <button class="btn btn-text btn-sm" style="color: var(--danger-color);">解除</button>
+                </div>
+              </div>
+              <div class="server-info" style="grid-template-columns: repeat(3, 1fr);">
+                <div>
+                  <span style="color: var(--text-secondary);">部署目录</span><br>
+                  <code style="background: var(--bg-color); padding: 2px 6px; border-radius: 4px;">/var/www/html/admin</code>
+                </div>
+                <div>
+                  <span style="color: var(--text-secondary);">关联分支（V2）</span><br>
+                  <code style="background: var(--bg-color); padding: 2px 6px; border-radius: 4px;">main</code>
+                </div>
+                <div>
+                  <span style="color: var(--text-secondary);">自动部署（V2）</span><br>
+                  <span class="status-tag status-default">未启用</span>
+                </div>
+              </div>
+              <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center;">
+                <div style="font-size: 13px; color: var(--text-secondary);">
+                  服务器：192.168.1.100:22 | 最近部署：2 分钟前
+                </div>
+                <button class="btn btn-primary btn-sm">立即部署</button>
+              </div>
+            </div>
+
+            <!-- 绑定项 2 -->
+            <div class="server-card" style="border-left: 4px solid var(--primary-color);">
+              <div class="server-header">
+                <div>
+                  <strong style="font-size: 16px;">🔵 测试环境</strong>
+                  <span class="status-tag status-success" style="margin-left: 12px;">已绑定</span>
+                </div>
+                <div class="action-btns">
+                  <button class="btn btn-text btn-sm" onclick="openEditModal()">编辑</button>
+                  <button class="btn btn-text btn-sm" style="color: var(--danger-color);">解除</button>
+                </div>
+              </div>
+              <div class="server-info" style="grid-template-columns: repeat(3, 1fr);">
+                <div>
+                  <span style="color: var(--text-secondary);">部署目录</span><br>
+                  <code style="background: var(--bg-color); padding: 2px 6px; border-radius: 4px;">/var/www/test/admin</code>
+                </div>
+                <div>
+                  <span style="color: var(--text-secondary);">关联分支（V2）</span><br>
+                  <code style="background: var(--bg-color); padding: 2px 6px; border-radius: 4px;">develop</code>
+                </div>
+                <div>
+                  <span style="color: var(--text-secondary);">自动部署（V2）</span><br>
+                  <span class="status-tag status-default">未启用</span>
+                </div>
+              </div>
+              <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center;">
+                <div style="font-size: 13px; color: var(--text-secondary);">
+                  服务器：192.168.1.101:22 | 最近部署：30 分钟前
+                </div>
+                <button class="btn btn-primary btn-sm">立即部署</button>
+              </div>
+            </div>
+
+            <!-- 绑定项 3 -->
+            <div class="server-card" style="border-left: 4px solid var(--info-color);">
+              <div class="server-header">
+                <div>
+                  <strong style="font-size: 16px;">⚪ 开发环境</strong>
+                  <span class="status-tag status-success" style="margin-left: 12px;">已绑定</span>
+                </div>
+                <div class="action-btns">
+                  <button class="btn btn-text btn-sm" onclick="openEditModal()">编辑</button>
+                  <button class="btn btn-text btn-sm" style="color: var(--danger-color);">解除</button>
+                </div>
+              </div>
+              <div class="server-info" style="grid-template-columns: repeat(3, 1fr);">
+                <div>
+                  <span style="color: var(--text-secondary);">部署目录</span><br>
+                  <code style="background: var(--bg-color); padding: 2px 6px; border-radius: 4px;">/var/www/dev/admin</code>
+                </div>
+                <div>
+                  <span style="color: var(--text-secondary);">关联分支（V2）</span><br>
+                  <code style="background: var(--bg-color); padding: 2px 6px; border-radius: 4px;">feature/*</code>
+                </div>
+                <div>
+                  <span style="color: var(--text-secondary);">自动部署（V2）</span><br>
+                  <span class="status-tag status-default">未启用</span>
+                </div>
+              </div>
+              <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center;">
+                <div style="font-size: 13px; color: var(--text-secondary);">
+                  服务器：192.168.1.102:22 | 最近部署：2 小时前
+                </div>
+                <button class="btn btn-primary btn-sm">立即部署</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 添加绑定弹窗 -->
+  <div class="modal-overlay" id="bindModal" style="display: none;">
+    <div class="modal" style="max-width: 520px;">
+      <div class="modal-header">
+        <h3 class="modal-title">添加环境绑定</h3>
+        <span class="modal-close" onclick="closeBindModal()">×</span>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">选择环境 <span class="required">*</span></label>
+          <select class="form-select">
+            <option value="">请选择要绑定的环境</option>
+            <option value="4">预发布环境</option>
+            <option value="5">UAT 环境</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">部署目录 <span class="required">*</span></label>
+          <input type="text" class="form-input" placeholder="如：/var/www/html/admin 或 admin">
+          <div class="form-hint">可以是绝对路径或相对于服务器 webRoot 的子路径</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">关联分支（V2 阶段）</label>
+          <input type="text" class="form-input" placeholder="如：main 或 release/*" disabled>
+          <div class="form-hint">⚠️ 自动部署功能将在 V2 版本支持</div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-default" onclick="closeBindModal()">取消</button>
+        <button class="btn btn-primary" onclick="saveBind()">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 编辑绑定弹窗 -->
+  <div class="modal-overlay" id="editModal" style="display: none;">
+    <div class="modal" style="max-width: 520px;">
+      <div class="modal-header">
+        <h3 class="modal-title">编辑绑定配置</h3>
+        <span class="modal-close" onclick="closeEditModal()">×</span>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">环境</label>
+          <input type="text" class="form-input" value="生产环境" disabled>
+        </div>
+        <div class="form-group">
+          <label class="form-label">部署目录 <span class="required">*</span></label>
+          <input type="text" class="form-input" value="/var/www/html/admin">
+        </div>
+        <div class="form-group">
+          <label class="form-label">关联分支（V2 阶段）</label>
+          <input type="text" class="form-input" value="main" disabled>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-default" onclick="closeEditModal()">取消</button>
+        <button class="btn btn-primary" onclick="saveEdit()">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openBindModal() { document.getElementById('bindModal').style.display = 'flex'; }
+    function closeBindModal() { document.getElementById('bindModal').style.display = 'none'; }
+    function openEditModal() { document.getElementById('editModal').style.display = 'flex'; }
+    function closeEditModal() { document.getElementById('editModal').style.display = 'none'; }
+    function saveBind() { alert('绑定添加成功！'); closeBindModal(); location.reload(); }
+    function saveEdit() { alert('配置已保存！'); closeEditModal(); }
+  </script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>审计日志 - Fast Deploy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="sidebar-logo"><h1>🚀 Fast Deploy</h1></div>
+      <nav class="sidebar-menu">
+        <a href="dashboard.html" class="menu-item"><span class="icon-dashboard"></span> 控制台</a>
+        <div class="menu-group-title">工程管理</div>
+        <a href="projects.html" class="menu-item"><span class="icon-folder"></span> 工程列表</a>
+        <div class="menu-group-title">环境管理</div>
+        <a href="environments.html" class="menu-item"><span class="icon-server"></span> 环境列表</a>
+        <div class="menu-group-title">部署中心</div>
+        <a href="deployments.html" class="menu-item"><span class="icon-deploy"></span> 部署历史</a>
+        <div class="menu-group-title">系统设置</div>
+        <a href="settings-ssh-keys.html" class="menu-item"><span class="icon-key"></span> SSH 密钥</a>
+        <a href="settings-audit-logs.html" class="menu-item active"><span class="icon-log"></span> 审计日志</a>
+      </nav>
+    </aside>
+
+    <main class="main-container">
+      <header class="header">
+        <div class="header-left">
+          <div class="breadcrumb">
+            <a href="dashboard.html">控制台</a><span>/</span>
+            <span class="current">审计日志</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="user-info"><div class="user-avatar">张</div><span>张三</span></div>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">审计日志</h1>
+            <p class="page-description">记录系统关键操作，用于安全审计和问题追溯（日志不可删除）</p>
+          </div>
+          <button class="btn btn-default" onclick="exportLogs()">
+            <span class="icon-download"></span> 导出日志
+          </button>
+        </div>
+
+        <!-- 筛选 -->
+        <div class="card">
+          <div class="card-body">
+            <div class="search-bar" style="flex-wrap: wrap;">
+              <div class="search-input">
+                <span class="icon-search" style="position: absolute; left: 12px; top: 12px;"></span>
+                <input type="text" class="form-input" placeholder="搜索操作内容..." style="padding-left: 36px;">
+              </div>
+              <select class="form-select" style="width: 150px;">
+                <option value="">全部用户</option>
+                <option value="1">张三</option>
+                <option value="2">李四</option>
+                <option value="3">王五</option>
+              </select>
+              <select class="form-select" style="width: 150px;">
+                <option value="">全部操作</option>
+                <option value="create">创建</option>
+                <option value="update">修改</option>
+                <option value="delete">删除</option>
+                <option value="deploy">部署</option>
+                <option value="rollback">回滚</option>
+                <option value="login">登录</option>
+              </select>
+              <select class="form-select" style="width: 150px;">
+                <option value="">全部模块</option>
+                <option value="project">工程</option>
+                <option value="environment">环境</option>
+                <option value="deployment">部署</option>
+                <option value="ssh-key">SSH 密钥</option>
+                <option value="user">用户</option>
+              </select>
+              <input type="date" class="form-input" style="width: 160px;">
+              <span style="color: var(--text-secondary);">至</span>
+              <input type="date" class="form-input" style="width: 160px;">
+              <button class="btn btn-primary">筛选</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 日志列表 -->
+        <div class="card">
+          <div class="card-body" style="padding: 0;">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>时间</th>
+                  <th>操作人</th>
+                  <th>操作类型</th>
+                  <th>模块</th>
+                  <th>操作内容</th>
+                  <th>IP 地址</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="white-space: nowrap;">2026-02-05 10:30:12</td>
+                  <td>张三</td>
+                  <td><span class="status-tag status-success">部署</span></td>
+                  <td>部署</td>
+                  <td>部署 <strong>admin-web v2.1.0-hotfix</strong> 到 生产环境 成功</td>
+                  <td><code style="background: var(--bg-color); padding: 2px 6px; border-radius: 4px;">192.168.10.50</code></td>
+                </tr>
+                <tr>
+                  <td style="white-space: nowrap;">2026-02-05 10:28:00</td>
+                  <td>张三</td>
+                  <td><span class="status-tag status-info">创建</span></td>
+                  <td>产物</td>
+                  <td>上传产物 <strong>admin-web-v2.1.0-hotfix.zip</strong> (2.3 MB)</td>
+                  <td><code style="background: var(--bg-color); padding: 2px 6px; border-radius: 4px;">192.168.10.50</code></td>
+                </tr>
+                <tr>
+                  <td style="white-space: nowrap;">2026-02-05 10:15:00</td>
+                  <td>李四</td>
+                  <td><span class="status-tag status-success">部署</span></td>
+                  <td>部署</td>
+                  <td>部署 <strong>mobile-h5 v1.5.0</strong> 到 测试环境 成功</td>
+                  <td><code style="background: var(--bg-color); padding: 2px 6px; border-radius: 4px;">192.168.10.51</code></td>
+                </tr>
+                <tr>
+                  <td style="white-space: nowrap;">2026-02-05 09:55:00</td>
+                  <td>王五</td>
+                  <td><span class="status-tag status-info">创建</span></td>
+                  <td>环境</td>
+                  <td>创建环境 <strong>预发布环境</strong></td>
+                  <td><code style="background: var(--bg-color); padding: 2px 6px; border-radius: 4px;">192.168.10.52</code></td>
+                </tr>
+                <tr>
+                  <td style="white-space: nowrap;">2026-02-05 09:30:00</td>
+                  <td>张三</td>
+                  <td><span class="status-tag status-warning">修改</span></td>
+                  <td>工程</td>
+                  <td>修改工程 <strong>admin-web</strong> 的绑定配置</td>
+                  <td><code style="background: var(--bg-color); padding: 2px 6px; border-radius: 4px;">192.168.10.50</code></td>
+                </tr>
+                <tr>
+                  <td style="white-space: nowrap;">2026-02-05 09:00:00</td>
+                  <td>张三</td>
+                  <td><span class="status-tag status-default">登录</span></td>
+                  <td>用户</td>
+                  <td>用户登录成功</td>
+                  <td><code style="background: var(--bg-color); padding: 2px 6px; border-radius: 4px;">192.168.10.50</code></td>
+                </tr>
+                <tr>
+                  <td style="white-space: nowrap;">2026-02-04 18:30:00</td>
+                  <td>李四</td>
+                  <td><span class="status-tag status-danger">回滚</span></td>
+                  <td>部署</td>
+                  <td>回滚 <strong>dashboard-v2</strong> 到 v0.8.0</td>
+                  <td><code style="background: var(--bg-color); padding: 2px 6px; border-radius: 4px;">192.168.10.51</code></td>
+                </tr>
+                <tr>
+                  <td style="white-space: nowrap;">2026-02-04 17:45:00</td>
+                  <td>王五</td>
+                  <td><span class="status-tag status-info">创建</span></td>
+                  <td>SSH 密钥</td>
+                  <td>添加 SSH 密钥 <strong>dev-local-key</strong></td>
+                  <td><code style="background: var(--bg-color); padding: 2px 6px; border-radius: 4px;">192.168.10.52</code></td>
+                </tr>
+                <tr>
+                  <td style="white-space: nowrap;">2026-02-04 16:00:00</td>
+                  <td>张三</td>
+                  <td><span class="status-tag status-danger">删除</span></td>
+                  <td>产物</td>
+                  <td>删除产物 <strong>admin-web-v1.9.0.zip</strong></td>
+                  <td><code style="background: var(--bg-color); padding: 2px 6px; border-radius: 4px;">192.168.10.50</code></td>
+                </tr>
+                <tr>
+                  <td style="white-space: nowrap;">2026-02-04 15:30:00</td>
+                  <td>李四</td>
+                  <td><span class="status-tag status-info">创建</span></td>
+                  <td>工程</td>
+                  <td>创建工程 <strong>dashboard-v2</strong></td>
+                  <td><code style="background: var(--bg-color); padding: 2px 6px; border-radius: 4px;">192.168.10.51</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="pagination">
+          <span style="color: var(--text-secondary); margin-right: 16px;">共 1,234 条</span>
+          <div class="pagination-item">‹</div>
+          <div class="pagination-item active">1</div>
+          <div class="pagination-item">2</div>
+          <div class="pagination-item">3</div>
+          <div class="pagination-item">...</div>
+          <div class="pagination-item">124</div>
+          <div class="pagination-item">›</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function exportLogs() { alert('日志导出中，请稍候...'); }
+  </script>
+</body>
+</html>

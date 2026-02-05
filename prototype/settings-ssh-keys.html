@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SSH 密钥管理 - Fast Deploy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="sidebar-logo"><h1>🚀 Fast Deploy</h1></div>
+      <nav class="sidebar-menu">
+        <a href="dashboard.html" class="menu-item"><span class="icon-dashboard"></span> 控制台</a>
+        <div class="menu-group-title">工程管理</div>
+        <a href="projects.html" class="menu-item"><span class="icon-folder"></span> 工程列表</a>
+        <div class="menu-group-title">环境管理</div>
+        <a href="environments.html" class="menu-item"><span class="icon-server"></span> 环境列表</a>
+        <div class="menu-group-title">部署中心</div>
+        <a href="deployments.html" class="menu-item"><span class="icon-deploy"></span> 部署历史</a>
+        <div class="menu-group-title">系统设置</div>
+        <a href="settings-ssh-keys.html" class="menu-item active"><span class="icon-key"></span> SSH 密钥</a>
+        <a href="settings-audit-logs.html" class="menu-item"><span class="icon-log"></span> 审计日志</a>
+      </nav>
+    </aside>
+
+    <main class="main-container">
+      <header class="header">
+        <div class="header-left">
+          <div class="breadcrumb">
+            <a href="dashboard.html">控制台</a><span>/</span>
+            <span class="current">SSH 密钥管理</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="user-info"><div class="user-avatar">张</div><span>张三</span></div>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">SSH 密钥管理</h1>
+            <p class="page-description">管理用于服务器连接的 SSH 密钥，密钥内容使用 AES-256 加密存储</p>
+          </div>
+          <button class="btn btn-primary" onclick="openAddKeyModal()">
+            <span class="icon-plus"></span> 添加密钥
+          </button>
+        </div>
+
+        <!-- 安全提示 -->
+        <div style="background: #ecf5ff; border: 1px solid #b3d8ff; border-radius: 6px; padding: 12px 16px; margin-bottom: 20px;">
+          🔒 <strong>安全说明</strong>：所有私钥均使用 AES-256 加密存储，系统不保存明文私钥。建议定期更换密钥以确保安全。
+        </div>
+
+        <!-- 密钥列表 -->
+        <div class="card">
+          <div class="card-body" style="padding: 0;">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>密钥别名</th>
+                  <th>关联服务器</th>
+                  <th>创建人</th>
+                  <th>创建时间</th>
+                  <th>最后使用</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <span class="icon-key" style="margin-right: 8px;"></span>
+                    <strong>prod-server-key</strong>
+                  </td>
+                  <td>
+                    <div class="tag-group">
+                      <span class="tag">192.168.1.100</span>
+                    </div>
+                  </td>
+                  <td>张三</td>
+                  <td>2026-01-10</td>
+                  <td>2 分钟前</td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="btn btn-text btn-sm" onclick="downloadPubKey()">公钥</button>
+                      <button class="btn btn-text btn-sm" onclick="openReplaceModal()">更换</button>
+                      <button class="btn btn-text btn-sm" style="color: var(--danger-color);">删除</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="icon-key" style="margin-right: 8px;"></span>
+                    <strong>test-server-key</strong>
+                  </td>
+                  <td>
+                    <div class="tag-group">
+                      <span class="tag">192.168.1.101</span>
+                      <span class="tag">192.168.1.102</span>
+                    </div>
+                  </td>
+                  <td>李四</td>
+                  <td>2026-01-15</td>
+                  <td>15 分钟前</td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="btn btn-text btn-sm" onclick="downloadPubKey()">公钥</button>
+                      <button class="btn btn-text btn-sm" onclick="openReplaceModal()">更换</button>
+                      <button class="btn btn-text btn-sm" style="color: var(--danger-color);">删除</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="icon-key" style="margin-right: 8px;"></span>
+                    <strong>dev-local-key</strong>
+                  </td>
+                  <td>
+                    <div class="tag-group">
+                      <span class="tag">192.168.2.10</span>
+                    </div>
+                  </td>
+                  <td>王五</td>
+                  <td>2026-02-01</td>
+                  <td>昨天</td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="btn btn-text btn-sm" onclick="downloadPubKey()">公钥</button>
+                      <button class="btn btn-text btn-sm" onclick="openReplaceModal()">更换</button>
+                      <button class="btn btn-text btn-sm" style="color: var(--danger-color);">删除</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 添加密钥弹窗 -->
+  <div class="modal-overlay" id="addKeyModal" style="display: none;">
+    <div class="modal" style="max-width: 560px;">
+      <div class="modal-header">
+        <h3 class="modal-title">添加 SSH 密钥</h3>
+        <span class="modal-close" onclick="closeAddKeyModal()">×</span>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">密钥别名 <span class="required">*</span></label>
+          <input type="text" class="form-input" placeholder="如：prod-server-key">
+          <div class="form-hint">别名用于标识密钥，需唯一</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">私钥内容 <span class="required">*</span></label>
+          <textarea class="form-input" rows="8" placeholder="-----BEGIN OPENSSH PRIVATE KEY-----
+...
+-----END OPENSSH PRIVATE KEY-----" style="font-family: monospace; font-size: 12px;"></textarea>
+          <div class="form-hint">支持 RSA、Ed25519 等格式，密钥将加密存储</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">密钥密码（如有）</label>
+          <input type="password" class="form-input" placeholder="如果私钥有密码保护，请输入">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-default" onclick="closeAddKeyModal()">取消</button>
+        <button class="btn btn-primary" onclick="saveKey()">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 更换密钥弹窗 -->
+  <div class="modal-overlay" id="replaceModal" style="display: none;">
+    <div class="modal" style="max-width: 560px;">
+      <div class="modal-header">
+        <h3 class="modal-title">更换密钥</h3>
+        <span class="modal-close" onclick="closeReplaceModal()">×</span>
+      </div>
+      <div class="modal-body">
+        <div style="background: #fef0f0; border: 1px solid #fbc4c4; border-radius: 6px; padding: 12px; margin-bottom: 16px; color: var(--danger-color);">
+          ⚠️ 更换密钥后，原密钥将立即失效。请确保新密钥已正确配置到目标服务器！
+        </div>
+        <div class="form-group">
+          <label class="form-label">密钥别名</label>
+          <input type="text" class="form-input" value="prod-server-key" disabled>
+        </div>
+        <div class="form-group">
+          <label class="form-label">新私钥内容 <span class="required">*</span></label>
+          <textarea class="form-input" rows="8" placeholder="粘贴新的私钥内容..." style="font-family: monospace; font-size: 12px;"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">密钥密码（如有）</label>
+          <input type="password" class="form-input" placeholder="如果私钥有密码保护，请输入">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-default" onclick="closeReplaceModal()">取消</button>
+        <button class="btn btn-danger" onclick="replaceKey()">确认更换</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openAddKeyModal() { document.getElementById('addKeyModal').style.display = 'flex'; }
+    function closeAddKeyModal() { document.getElementById('addKeyModal').style.display = 'none'; }
+    function openReplaceModal() { document.getElementById('replaceModal').style.display = 'flex'; }
+    function closeReplaceModal() { document.getElementById('replaceModal').style.display = 'none'; }
+    function saveKey() { alert('密钥添加成功！'); closeAddKeyModal(); location.reload(); }
+    function replaceKey() { alert('密钥已更换！'); closeReplaceModal(); }
+    function downloadPubKey() { alert('公钥已复制到剪贴板！'); }
+  </script>
+</body>
+</html>

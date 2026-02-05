@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>环境详情 - 生产环境 - Fast Deploy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="sidebar-logo"><h1>🚀 Fast Deploy</h1></div>
+      <nav class="sidebar-menu">
+        <a href="dashboard.html" class="menu-item"><span class="icon-dashboard"></span> 控制台</a>
+        <div class="menu-group-title">工程管理</div>
+        <a href="projects.html" class="menu-item"><span class="icon-folder"></span> 工程列表</a>
+        <div class="menu-group-title">环境管理</div>
+        <a href="environments.html" class="menu-item active"><span class="icon-server"></span> 环境列表</a>
+        <div class="menu-group-title">部署中心</div>
+        <a href="deployments.html" class="menu-item"><span class="icon-deploy"></span> 部署历史</a>
+        <div class="menu-group-title">系统设置</div>
+        <a href="settings-ssh-keys.html" class="menu-item"><span class="icon-key"></span> SSH 密钥</a>
+        <a href="settings-audit-logs.html" class="menu-item"><span class="icon-log"></span> 审计日志</a>
+      </nav>
+    </aside>
+
+    <main class="main-container">
+      <header class="header">
+        <div class="header-left">
+          <div class="breadcrumb">
+            <a href="dashboard.html">控制台</a><span>/</span>
+            <a href="environments.html">环境列表</a><span>/</span>
+            <span class="current">生产环境</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="user-info"><div class="user-avatar">张</div><span>张三</span></div>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">🟢 生产环境</h1>
+            <p class="page-description">云服务器 | 2 台服务器 | 3 个绑定工程</p>
+          </div>
+          <div class="action-btns">
+            <button class="btn btn-primary" onclick="openAddServerModal()">
+              <span class="icon-plus"></span> 添加服务器
+            </button>
+            <button class="btn btn-default">编辑环境</button>
+          </div>
+        </div>
+
+        <!-- Tab 导航 -->
+        <div class="tabs">
+          <div class="tab-item active">服务器列表</div>
+          <div class="tab-item">绑定工程</div>
+          <div class="tab-item">部署历史</div>
+          <div class="tab-item">备份管理</div>
+        </div>
+
+        <!-- 服务器列表 -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">服务器列表</h3>
+          </div>
+          <div class="card-body" style="padding: 16px;">
+            <!-- 服务器 1 -->
+            <div class="server-card">
+              <div class="server-header">
+                <div>
+                  <span class="status-tag status-success" style="margin-right: 8px;">● 在线</span>
+                  <strong>192.168.1.100</strong>
+                </div>
+                <div class="action-btns">
+                  <button class="btn btn-text btn-sm" onclick="testConnection()">测试连接</button>
+                  <button class="btn btn-text btn-sm">编辑</button>
+                  <button class="btn btn-text btn-sm" style="color: var(--danger-color);">删除</button>
+                </div>
+              </div>
+              <div class="server-info">
+                <div><span style="color: var(--text-secondary);">端口：</span>22</div>
+                <div><span style="color: var(--text-secondary);">用户名：</span>deploy</div>
+                <div><span style="color: var(--text-secondary);">认证方式：</span><span class="tag">密钥认证</span></div>
+                <div><span style="color: var(--text-secondary);">Web 根目录：</span><code style="background: var(--bg-color); padding: 2px 6px; border-radius: 4px;">/var/www/html</code></div>
+              </div>
+              <div style="margin-top: 12px; font-size: 13px; color: var(--text-secondary);">
+                关联密钥：prod-server-key | 后置脚本：nginx -s reload
+              </div>
+            </div>
+
+            <!-- 服务器 2 -->
+            <div class="server-card">
+              <div class="server-header">
+                <div>
+                  <span class="status-tag status-success" style="margin-right: 8px;">● 在线</span>
+                  <strong>192.168.1.101</strong>
+                </div>
+                <div class="action-btns">
+                  <button class="btn btn-text btn-sm" onclick="testConnection()">测试连接</button>
+                  <button class="btn btn-text btn-sm">编辑</button>
+                  <button class="btn btn-text btn-sm" style="color: var(--danger-color);">删除</button>
+                </div>
+              </div>
+              <div class="server-info">
+                <div><span style="color: var(--text-secondary);">端口：</span>22</div>
+                <div><span style="color: var(--text-secondary);">用户名：</span>deploy</div>
+                <div><span style="color: var(--text-secondary);">认证方式：</span><span class="tag">密码认证</span></div>
+                <div><span style="color: var(--text-secondary);">Web 根目录：</span><code style="background: var(--bg-color); padding: 2px 6px; border-radius: 4px;">/var/www/html</code></div>
+              </div>
+              <div style="margin-top: 12px; font-size: 13px; color: var(--text-secondary);">
+                后置脚本：nginx -s reload
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 绑定工程 -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">绑定工程</h3>
+          </div>
+          <div class="card-body" style="padding: 0;">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>工程名称</th>
+                  <th>部署目录</th>
+                  <th>最近部署</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><a href="project-detail.html" style="color: var(--primary-color); text-decoration: none;"><strong>admin-web</strong></a></td>
+                  <td><code style="background: var(--bg-color); padding: 2px 6px; border-radius: 4px;">/var/www/html/admin</code></td>
+                  <td>
+                    <span class="status-tag status-success">✓ 成功</span>
+                    <span style="color: var(--text-secondary); margin-left: 8px;">2 分钟前</span>
+                  </td>
+                  <td>
+                    <button class="btn btn-primary btn-sm">部署</button>
+                    <button class="btn btn-text btn-sm">回滚</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><a href="#" style="color: var(--primary-color); text-decoration: none;"><strong>mobile-h5</strong></a></td>
+                  <td><code style="background: var(--bg-color); padding: 2px 6px; border-radius: 4px;">/var/www/html/h5</code></td>
+                  <td>
+                    <span class="status-tag status-success">✓ 成功</span>
+                    <span style="color: var(--text-secondary); margin-left: 8px;">1 小时前</span>
+                  </td>
+                  <td>
+                    <button class="btn btn-primary btn-sm">部署</button>
+                    <button class="btn btn-text btn-sm">回滚</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><a href="#" style="color: var(--primary-color); text-decoration: none;"><strong>official-site</strong></a></td>
+                  <td><code style="background: var(--bg-color); padding: 2px 6px; border-radius: 4px;">/var/www/html/www</code></td>
+                  <td>
+                    <span class="status-tag status-success">✓ 成功</span>
+                    <span style="color: var(--text-secondary); margin-left: 8px;">昨天</span>
+                  </td>
+                  <td>
+                    <button class="btn btn-primary btn-sm">部署</button>
+                    <button class="btn btn-text btn-sm">回滚</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 添加服务器弹窗 -->
+  <div class="modal-overlay" id="addServerModal" style="display: none;">
+    <div class="modal" style="max-width: 560px;">
+      <div class="modal-header">
+        <h3 class="modal-title">添加服务器</h3>
+        <span class="modal-close" onclick="closeAddServerModal()">×</span>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">主机 IP/域名 <span class="required">*</span></label>
+          <input type="text" class="form-input" placeholder="如：192.168.1.102">
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="form-group">
+            <label class="form-label">SSH 端口</label>
+            <input type="text" class="form-input" value="22">
+          </div>
+          <div class="form-group">
+            <label class="form-label">用户名 <span class="required">*</span></label>
+            <input type="text" class="form-input" placeholder="如：deploy">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">认证方式 <span class="required">*</span></label>
+          <select class="form-select" id="authType" onchange="toggleAuthFields()">
+            <option value="key">密钥认证</option>
+            <option value="password">密码认证</option>
+          </select>
+        </div>
+        <div class="form-group" id="keyField">
+          <label class="form-label">选择 SSH 密钥 <span class="required">*</span></label>
+          <select class="form-select">
+            <option value="">请选择密钥</option>
+            <option value="1">prod-server-key</option>
+            <option value="2">test-server-key</option>
+          </select>
+        </div>
+        <div class="form-group" id="passwordField" style="display: none;">
+          <label class="form-label">服务器密码 <span class="required">*</span></label>
+          <input type="password" class="form-input" placeholder="请输入密码">
+          <div class="form-hint">密码将加密存储，不会以明文保存</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Web 根目录 <span class="required">*</span></label>
+          <input type="text" class="form-input" placeholder="如：/var/www/html">
+        </div>
+        <div class="form-group">
+          <label class="form-label">后置脚本</label>
+          <input type="text" class="form-input" placeholder="如：nginx -s reload">
+          <div class="form-hint">部署完成后执行的命令</div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-default" onclick="testServerConnection()">测试连接</button>
+        <button class="btn btn-primary" onclick="saveServer()">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openAddServerModal() { document.getElementById('addServerModal').style.display = 'flex'; }
+    function closeAddServerModal() { document.getElementById('addServerModal').style.display = 'none'; }
+    function toggleAuthFields() {
+      var authType = document.getElementById('authType').value;
+      document.getElementById('keyField').style.display = authType === 'key' ? 'block' : 'none';
+      document.getElementById('passwordField').style.display = authType === 'password' ? 'block' : 'none';
+    }
+    function testConnection() { alert('连接成功！服务器状态正常。'); }
+    function testServerConnection() { alert('连接测试成功！'); }
+    function saveServer() { alert('服务器添加成功！'); closeAddServerModal(); location.reload(); }
+  </script>
+</body>
+</html>

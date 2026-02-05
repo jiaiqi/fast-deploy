@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>部署历史 - Fast Deploy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="sidebar-logo"><h1>🚀 Fast Deploy</h1></div>
+      <nav class="sidebar-menu">
+        <a href="dashboard.html" class="menu-item"><span class="icon-dashboard"></span> 控制台</a>
+        <div class="menu-group-title">工程管理</div>
+        <a href="projects.html" class="menu-item"><span class="icon-folder"></span> 工程列表</a>
+        <div class="menu-group-title">环境管理</div>
+        <a href="environments.html" class="menu-item"><span class="icon-server"></span> 环境列表</a>
+        <div class="menu-group-title">部署中心</div>
+        <a href="deployments.html" class="menu-item active"><span class="icon-deploy"></span> 部署历史</a>
+        <div class="menu-group-title">系统设置</div>
+        <a href="settings-ssh-keys.html" class="menu-item"><span class="icon-key"></span> SSH 密钥</a>
+        <a href="settings-audit-logs.html" class="menu-item"><span class="icon-log"></span> 审计日志</a>
+      </nav>
+    </aside>
+
+    <main class="main-container">
+      <header class="header">
+        <div class="header-left">
+          <div class="breadcrumb">
+            <a href="dashboard.html">控制台</a><span>/</span>
+            <span class="current">部署历史</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="user-info"><div class="user-avatar">张</div><span>张三</span></div>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">部署历史</h1>
+            <p class="page-description">查看所有部署任务的执行记录</p>
+          </div>
+        </div>
+
+        <!-- 筛选 -->
+        <div class="card">
+          <div class="card-body">
+            <div class="search-bar" style="flex-wrap: wrap;">
+              <select class="form-select" style="width: 180px;">
+                <option value="">全部工程</option>
+                <option value="1">admin-web</option>
+                <option value="2">mobile-h5</option>
+                <option value="3">official-site</option>
+              </select>
+              <select class="form-select" style="width: 180px;">
+                <option value="">全部环境</option>
+                <option value="1">生产环境</option>
+                <option value="2">测试环境</option>
+                <option value="3">开发环境</option>
+              </select>
+              <select class="form-select" style="width: 150px;">
+                <option value="">全部状态</option>
+                <option value="success">成功</option>
+                <option value="failed">失败</option>
+                <option value="deploying">部署中</option>
+              </select>
+              <input type="date" class="form-input" style="width: 160px;">
+              <span style="color: var(--text-secondary);">至</span>
+              <input type="date" class="form-input" style="width: 160px;">
+              <button class="btn btn-primary">筛选</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 部署列表 -->
+        <div class="card">
+          <div class="card-body" style="padding: 0;">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>部署 ID</th>
+                  <th>工程</th>
+                  <th>版本</th>
+                  <th>环境</th>
+                  <th>类型</th>
+                  <th>状态</th>
+                  <th>操作人</th>
+                  <th>耗时</th>
+                  <th>时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code style="background: var(--bg-color); padding: 2px 6px; border-radius: 4px;">dep_001</code></td>
+                  <td><a href="project-detail.html" style="color: var(--primary-color); text-decoration: none;">admin-web</a></td>
+                  <td>v2.1.0-hotfix</td>
+                  <td><span class="status-tag status-success">生产</span></td>
+                  <td><span class="tag">手动</span></td>
+                  <td><span class="status-tag status-success">✓ 成功</span></td>
+                  <td>张三</td>
+                  <td>12s</td>
+                  <td>2 分钟前</td>
+                  <td>
+                    <a href="deployment-detail.html" class="btn btn-text btn-sm">详情</a>
+                    <button class="btn btn-text btn-sm">回滚</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code style="background: var(--bg-color); padding: 2px 6px; border-radius: 4px;">dep_002</code></td>
+                  <td><a href="#" style="color: var(--primary-color); text-decoration: none;">mobile-h5</a></td>
+                  <td>v1.5.0</td>
+                  <td><span class="status-tag status-info">测试</span></td>
+                  <td><span class="tag">手动</span></td>
+                  <td><span class="status-tag status-success">✓ 成功</span></td>
+                  <td>李四</td>
+                  <td>8s</td>
+                  <td>15 分钟前</td>
+                  <td>
+                    <a href="#" class="btn btn-text btn-sm">详情</a>
+                    <button class="btn btn-text btn-sm">回滚</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code style="background: var(--bg-color); padding: 2px 6px; border-radius: 4px;">dep_003</code></td>
+                  <td><a href="#" style="color: var(--primary-color); text-decoration: none;">official-site</a></td>
+                  <td>v3.0.0</td>
+                  <td><span class="status-tag status-warning">预发布</span></td>
+                  <td><span class="tag">手动</span></td>
+                  <td><span class="status-tag status-warning">⏳ 部署中</span></td>
+                  <td>王五</td>
+                  <td>-</td>
+                  <td>刚刚</td>
+                  <td>
+                    <a href="deployment-detail.html" class="btn btn-text btn-sm">详情</a>
+                    <button class="btn btn-text btn-sm" style="color: var(--danger-color);">取消</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code style="background: var(--bg-color); padding: 2px 6px; border-radius: 4px;">dep_004</code></td>
+                  <td><a href="#" style="color: var(--primary-color); text-decoration: none;">dashboard-v2</a></td>
+                  <td>v0.9.0</td>
+                  <td><span class="status-tag status-default">开发</span></td>
+                  <td><span class="tag">手动</span></td>
+                  <td><span class="status-tag status-danger">✕ 失败</span></td>
+                  <td>张三</td>
+                  <td>5s</td>
+                  <td>1 小时前</td>
+                  <td>
+                    <a href="#" class="btn btn-text btn-sm">详情</a>
+                    <button class="btn btn-text btn-sm">重试</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code style="background: var(--bg-color); padding: 2px 6px; border-radius: 4px;">dep_005</code></td>
+                  <td><a href="#" style="color: var(--primary-color); text-decoration: none;">admin-web</a></td>
+                  <td>v2.1.0</td>
+                  <td><span class="status-tag status-info">测试</span></td>
+                  <td><span class="tag">手动</span></td>
+                  <td><span class="status-tag status-success">✓ 成功</span></td>
+                  <td>李四</td>
+                  <td>10s</td>
+                  <td>昨天 15:30</td>
+                  <td>
+                    <a href="#" class="btn btn-text btn-sm">详情</a>
+                    <button class="btn btn-text btn-sm">回滚</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="pagination">
+          <span style="color: var(--text-secondary); margin-right: 16px;">共 156 条</span>
+          <div class="pagination-item">‹</div>
+          <div class="pagination-item active">1</div>
+          <div class="pagination-item">2</div>
+          <div class="pagination-item">3</div>
+          <div class="pagination-item">...</div>
+          <div class="pagination-item">16</div>
+          <div class="pagination-item">›</div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

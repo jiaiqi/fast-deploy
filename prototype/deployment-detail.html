@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>部署详情 - Fast Deploy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="sidebar-logo"><h1>🚀 Fast Deploy</h1></div>
+      <nav class="sidebar-menu">
+        <a href="dashboard.html" class="menu-item"><span class="icon-dashboard"></span> 控制台</a>
+        <div class="menu-group-title">工程管理</div>
+        <a href="projects.html" class="menu-item"><span class="icon-folder"></span> 工程列表</a>
+        <div class="menu-group-title">环境管理</div>
+        <a href="environments.html" class="menu-item"><span class="icon-server"></span> 环境列表</a>
+        <div class="menu-group-title">部署中心</div>
+        <a href="deployments.html" class="menu-item active"><span class="icon-deploy"></span> 部署历史</a>
+        <div class="menu-group-title">系统设置</div>
+        <a href="settings-ssh-keys.html" class="menu-item"><span class="icon-key"></span> SSH 密钥</a>
+        <a href="settings-audit-logs.html" class="menu-item"><span class="icon-log"></span> 审计日志</a>
+      </nav>
+    </aside>
+
+    <main class="main-container">
+      <header class="header">
+        <div class="header-left">
+          <div class="breadcrumb">
+            <a href="dashboard.html">控制台</a><span>/</span>
+            <a href="deployments.html">部署历史</a><span>/</span>
+            <span class="current">dep_001</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="user-info"><div class="user-avatar">张</div><span>张三</span></div>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">
+              <span class="status-tag status-success" style="font-size: 14px; vertical-align: middle; margin-right: 12px;">✓ 部署成功</span>
+              admin-web → 生产环境
+            </h1>
+            <p class="page-description">部署 ID: dep_001 | 版本: v2.1.0-hotfix | 操作人: 张三</p>
+          </div>
+          <div class="action-btns">
+            <button class="btn btn-default" onclick="downloadLog()">
+              <span class="icon-download"></span> 下载日志
+            </button>
+            <button class="btn btn-default" onclick="openRollbackModal()">
+              <span class="icon-rollback"></span> 回滚
+            </button>
+          </div>
+        </div>
+
+        <!-- 部署进度 -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">部署进度</h3>
+            <span style="color: var(--text-secondary);">总耗时：12 秒</span>
+          </div>
+          <div class="card-body">
+            <div style="display: flex; gap: 24px; margin-bottom: 24px;">
+              <div style="flex: 1; text-align: center;">
+                <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--success-color); color: #fff; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; font-size: 20px;">✓</div>
+                <div style="font-weight: 600;">上传完成</div>
+                <div style="font-size: 12px; color: var(--text-secondary);">2s</div>
+              </div>
+              <div style="flex: 0 0 60px; display: flex; align-items: center;">
+                <div style="height: 2px; background: var(--success-color); width: 100%;"></div>
+              </div>
+              <div style="flex: 1; text-align: center;">
+                <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--success-color); color: #fff; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; font-size: 20px;">✓</div>
+                <div style="font-weight: 600;">备份完成</div>
+                <div style="font-size: 12px; color: var(--text-secondary);">3s</div>
+              </div>
+              <div style="flex: 0 0 60px; display: flex; align-items: center;">
+                <div style="height: 2px; background: var(--success-color); width: 100%;"></div>
+              </div>
+              <div style="flex: 1; text-align: center;">
+                <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--success-color); color: #fff; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; font-size: 20px;">✓</div>
+                <div style="font-weight: 600;">文件传输</div>
+                <div style="font-size: 12px; color: var(--text-secondary);">5s</div>
+              </div>
+              <div style="flex: 0 0 60px; display: flex; align-items: center;">
+                <div style="height: 2px; background: var(--success-color); width: 100%;"></div>
+              </div>
+              <div style="flex: 1; text-align: center;">
+                <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--success-color); color: #fff; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; font-size: 20px;">✓</div>
+                <div style="font-weight: 600;">部署完成</div>
+                <div style="font-size: 12px; color: var(--text-secondary);">2s</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 部署信息 -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">部署信息</h3>
+            </div>
+            <div class="card-body">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                <div>
+                  <div style="color: var(--text-secondary); font-size: 13px;">工程名称</div>
+                  <div><a href="project-detail.html" style="color: var(--primary-color); text-decoration: none;">admin-web</a></div>
+                </div>
+                <div>
+                  <div style="color: var(--text-secondary); font-size: 13px;">目标环境</div>
+                  <div>生产环境</div>
+                </div>
+                <div>
+                  <div style="color: var(--text-secondary); font-size: 13px;">产物版本</div>
+                  <div>v2.1.0-hotfix</div>
+                </div>
+                <div>
+                  <div style="color: var(--text-secondary); font-size: 13px;">触发方式</div>
+                  <div><span class="tag">手动上传</span></div>
+                </div>
+                <div>
+                  <div style="color: var(--text-secondary); font-size: 13px;">开始时间</div>
+                  <div>2026-02-05 10:30:00</div>
+                </div>
+                <div>
+                  <div style="color: var(--text-secondary); font-size: 13px;">完成时间</div>
+                  <div>2026-02-05 10:30:12</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">服务器状态</h3>
+            </div>
+            <div class="card-body" style="padding: 0;">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>服务器</th>
+                    <th>状态</th>
+                    <th>耗时</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>192.168.1.100</td>
+                    <td><span class="status-tag status-success">✓ 成功</span></td>
+                    <td>6s</td>
+                  </tr>
+                  <tr>
+                    <td>192.168.1.101</td>
+                    <td><span class="status-tag status-success">✓ 成功</span></td>
+                    <td>6s</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 部署日志 -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">部署日志</h3>
+            <div class="action-btns">
+              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                <input type="checkbox" checked> 自动滚动
+              </label>
+            </div>
+          </div>
+          <div class="card-body" style="padding: 0;">
+            <div class="log-viewer">
+              <div class="log-line info">[2026-02-05 10:30:00] 开始部署任务 dep_001</div>
+              <div class="log-line info">[2026-02-05 10:30:00] 工程: admin-web | 版本: v2.1.0-hotfix | 环境: 生产环境</div>
+              <div class="log-line">[2026-02-05 10:30:01] 正在验证产物文件...</div>
+              <div class="log-line success">[2026-02-05 10:30:02] ✓ 产物验证通过 (2.3 MB)</div>
+              <div class="log-line">[2026-02-05 10:30:02] 正在备份现有文件...</div>
+              <div class="log-line">[2026-02-05 10:30:03] 服务器 192.168.1.100: 执行备份命令</div>
+              <div class="log-line">[2026-02-05 10:30:04] 服务器 192.168.1.101: 执行备份命令</div>
+              <div class="log-line success">[2026-02-05 10:30:05] ✓ 备份完成，备份文件: backup-2026-02-05T10-30-05.tar.gz</div>
+              <div class="log-line">[2026-02-05 10:30:05] 开始传输文件到服务器...</div>
+              <div class="log-line">[2026-02-05 10:30:06] 服务器 192.168.1.100: 上传中... 25%</div>
+              <div class="log-line">[2026-02-05 10:30:07] 服务器 192.168.1.100: 上传中... 50%</div>
+              <div class="log-line">[2026-02-05 10:30:08] 服务器 192.168.1.100: 上传中... 75%</div>
+              <div class="log-line">[2026-02-05 10:30:09] 服务器 192.168.1.100: 上传中... 100%</div>
+              <div class="log-line success">[2026-02-05 10:30:09] ✓ 服务器 192.168.1.100 传输完成</div>
+              <div class="log-line success">[2026-02-05 10:30:09] ✓ 服务器 192.168.1.101 传输完成</div>
+              <div class="log-line">[2026-02-05 10:30:10] 正在解压文件...</div>
+              <div class="log-line">[2026-02-05 10:30:11] 执行后置脚本: nginx -s reload</div>
+              <div class="log-line success">[2026-02-05 10:30:11] ✓ 后置脚本执行成功</div>
+              <div class="log-line success">[2026-02-05 10:30:12] ================================</div>
+              <div class="log-line success">[2026-02-05 10:30:12] ✓ 部署成功！总耗时: 12 秒</div>
+              <div class="log-line success">[2026-02-05 10:30:12] ================================</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 回滚弹窗 -->
+  <div class="modal-overlay" id="rollbackModal" style="display: none;">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">版本回滚</h3>
+        <span class="modal-close" onclick="closeRollbackModal()">×</span>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">选择回滚方式</label>
+          <select class="form-select">
+            <option value="backup">从备份回滚（快速）</option>
+            <option value="artifact">从历史产物回滚</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">选择版本</label>
+          <select class="form-select">
+            <option value="">请选择要回滚的版本</option>
+            <option value="1">备份 - 2026-02-05 10:30:00 (v2.0.9)</option>
+            <option value="2">备份 - 2026-02-04 15:30:00 (v2.0.8)</option>
+            <option value="3">产物 - v2.0.9 (3 天前)</option>
+          </select>
+        </div>
+        <div style="background: #fef0f0; border: 1px solid #fbc4c4; border-radius: 6px; padding: 12px; color: var(--danger-color);">
+          ⚠️ 回滚操作将替换当前生产环境的文件，请确认选择正确！
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-default" onclick="closeRollbackModal()">取消</button>
+        <button class="btn btn-danger" onclick="confirmRollback()">确认回滚</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function downloadLog() { alert('日志下载中...'); }
+    function openRollbackModal() { document.getElementById('rollbackModal').style.display = 'flex'; }
+    function closeRollbackModal() { document.getElementById('rollbackModal').style.display = 'none'; }
+    function confirmRollback() { alert('回滚任务已提交！'); closeRollbackModal(); }
+  </script>
+</body>
+</html>
