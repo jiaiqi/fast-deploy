@@ -90,4 +90,22 @@ const router = createRouter({
   routes
 })
 
+import { useUserStore } from '../store/modules/user'
+import pinia from '../store'
+
+router.beforeEach((to, _from, next) => {
+  const userStore = useUserStore(pinia)
+  
+  if (to.path === '/login') {
+    next()
+  } else {
+    // Requires auth by default for all other routes
+    if (userStore.token) {
+      next()
+    } else {
+      next('/login')
+    }
+  }
+})
+
 export default router
