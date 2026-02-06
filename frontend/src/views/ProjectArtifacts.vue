@@ -62,7 +62,7 @@ const openUploadModal = () => {
 const handleFileChange = (event: Event) => {
   const target = event.target as HTMLInputElement
   if (target.files && target.files.length > 0) {
-    uploadForm.value.file = target.files[0]
+    uploadForm.value.file = target.files[0] as File
   }
 }
 
@@ -75,7 +75,7 @@ const handleUpload = () => {
 // Deploy Modal (Simple version for now)
 const handleDeploy = () => {
   alert('部署任务已创建！')
-  router.push('/deployments/new') // Assuming we might have a new deployment page or just alert
+  router.push('/deployments')
 }
 
 </script>
